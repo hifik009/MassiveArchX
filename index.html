@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>MassiveArchX | Architecture Website</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:#e8f1fb;color:#333}
+
+/* HEADER */
+header{
+  position:fixed;
+  top:0; width:100%;
+  background:#6b6b6b;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+  z-index:1000;
+}
+nav a{
+  color:white;
+  margin-left:20px;
+  text-decoration:none;
+}
+.lang button{
+  margin-left:10px;
+  padding:5px 10px;
+  cursor:pointer;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+/* SOL BLOK */
+.left{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.theme-btn{
+  padding:6px 10px;
+  cursor:pointer;
+  border:none;
+  background:#333;
+  color:white;
+  border-radius:5px;
+}
+
+/* DİL ALANI */
+.lang{
+  display:flex;
+  gap:15px;
+}
+
+.lang-group{
+  display:flex;
+  gap:5px;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  position:relative;
+}
+.hero video{
+  width:100%; height:100%;
+  object-fit:cover;
+}
+.hero-content{
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  color:white;
+  max-width:600px;
+}
+.hero-content h1{font-size:36px}
+.hero-content button{
+  margin-top:20px;
+  padding:12px 25px;
+  border:1px solid #fff;
+  background:#6b6b6b;
+  color:white;
+  cursor:pointer;
+}
+
+/* SECTIONS */
+section{
+  padding:15px 40px;
+  text-align:center;
+}
+.section-desc{
+  margin:15px 0 40px;
+  color:#666;
+}
+
+/* SERVICES */
+.service-box{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.card{
+  background:white;
+  width:280px;
+  padding:25px;
+  border-radius:10px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+.services-gif img {
+  max-width: 220px;   /* KÜÇÜLTÜLDÜ */
+  width: 100%;
+  height: auto;
+  opacity: 0.95;
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,0.12));
+}
+
+/* GALLERY */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:15px;
+}
+.gallery-grid img{
+  width:100%;
+  border-radius:10px;
+}
+
+/* CONTACT */
+.contact form{
+  max-width:400px;
+  margin:auto;
+}
+.contact input,
+.contact textarea{
+  width:100%;
+  padding:10px;
+  margin-bottom:15px;
+}
+.contact button{
+  width:100%;
+  padding:12px;
+  background:#111;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+  background:#111;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+/* DARK MODE */
+body.dark{
+  background:#000;
+  color:#f1f1f1;
+}
+
+body.dark header,
+body.dark footer{
+  background:#000;
+}
+
+body.dark nav a{
+  color:#f1f1f1;
+}
+
+body.dark .card{
+  background:#111;
+  color:#f1f1f1;
+}
+
+body.dark .section-desc{
+  color:#bbb;
+}
+
+body.dark .contact input,
+body.dark .contact textarea{
+  background:#111;
+  color:white;
+  border:1px solid #444;
+}
+body.dark .theme-btn{
+  background:#ddd;
+  color:#000;
+}
+body{
+  padding-top:80px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="left">
+    <div class="logo">MassiveArchX</div>
+    <button onclick="toggleTheme()" id="themeBtn" class="theme-btn">🌙</button>
+  </div>
+
+  <nav>
+    <a href="#hero" id="navHome"></a>
+    <a href="#services" id="navServices"></a>
+    <a href="#gallery" id="navGallery"></a>
+    <a href="#contact" id="navContact"></a>
+  </nav>
+
+  <div class="lang">
+    <div class="lang-group">
+      <button onclick="setLang('tr')">TR</button>
+      <button onclick="setLang('en')">EN</button>
+    </div>
+    <div class="lang-group">
+      <button onclick="setLang('de')">DE</button>
+      <button onclick="setLang('es')">ES</button>
+    </div>
+  </div>
+</header>
+
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <video autoplay muted loop>
+    <source src="https://videos.pexels.com/video-files/1093662/1093662-hd_1920_1080_30fps.mp4" type="video/mp4">
+  </video>
+  <div class="hero-content">
+    <h1 id="heroTitle"></h1>
+    <p id="heroDesc"></p>
+    <button id="heroBtn"></button>
+  </div>
+</section>
+<!-- GIF SECTION -->
+<section class="services-gif">
+  <img src="images/source.gif" alt="Hizmetler Öncesi Görsel">
+</section>
+<!-- SERVICES -->
+<section id="services">
+  <h2 id="servicesTitle"></h2>
+  <p class="section-desc" id="servicesDesc"></p>
+
+  <div class="service-box">
+    <div class="card">
+      <h3 id="service1Title"></h3>
+      <p id="service1Desc"></p>
+    </div>
+    <div class="card">
+      <h3 id="service2Title"></h3>
+      <p id="service2Desc"></p>
+    </div>
+    <div class="card">
+      <h3 id="service3Title"></h3>
+      <p id="service3Desc"></p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2 id="galleryTitle"></h2>
+  <p class="section-desc" id="galleryDesc"></p>
+
+<div class="gallery-grid">
+  <img src="images/mimari4.jpg" alt="Mimari Proje 4">
+  <img src="images/mimari1.jpg" alt="Mimari Proje 1">
+  <img src="images/mimari5.jpg" alt="Mimari Proje 5">
+  <img src="images/mimari2.png" alt="Mimari Proje 2">
+  
+</div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2 id="contactTitle"></h2>
+  <p class="section-desc" id="contactDesc"></p>
+
+  <div class="contact-wrapper">
+
+    <!-- SOL: İLETİŞİM BİLGİLERİ -->
+    <div class="contact-info">
+      <h3>MassiveArchX</h3>
+      <p>Modern mimari çözümler ve görselleştirilmiş tasarımlar için doğru adrestesiniz.</p>
+
+      <p><strong>📍 Adres:</strong> İstanbul, Türkiye</p>
+      <p><strong>📞 Telefon:</strong> +90 555 555 55 55</p>
+      <p><strong>✉️ E-posta:</strong> info@massivearchx.com</p>
+    </div>
+
+    <!-- SAĞ: FORM -->
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Ad Soyad" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <textarea id="message" placeholder="Mesaj" required></textarea>
+      <button type="submit" id="sendBtn"></button>
+    </form>
+
+
+  </div>
+</section>
+
+<footer id="footerText"></footer>
+
+<script>
+const text = {
+  tr:{
+    navHome:"Ana Sayfa",
+    navServices:"Hizmetler",
+    navGallery:"Galeri",
+    navContact:"İletişim",
+
+    heroTitle:"Modern Mimari Geleneksel Yaklaşımlarla Geliştiriyoruz.",
+    heroDesc:"Hayalinizi gerçek dünyaya yansıtan modern çözümler üretiyoruz.",
+    heroBtn:"Hizmetlerimize göz atmayı unutmayınız.",
+
+    servicesTitle:"Hizmetlerimiz",
+    servicesDesc:"Mimari ihtiyaçlarınız için profesyonel çözümler üretiyoruz.",
+    service1Title:"Modern Mimari Tasarımlarımız",
+    service1Desc:"Klasik mimarinin verdiği güvenden sapmadan sizin için modern tasarımlar üretiyoruz.",
+    service2Title:"Modern Sanat Mimarisi Tasarımlarımız",
+    service2Desc:"Zihninizde canlanan duyguları gerçeğe dönüştürüyoruz.",
+    service3Title:"SkyScraper Tasarımlarımız",
+    service3Desc:"Holdingleriniz için imaj haline gelecek kreatif tasarımları sizler için düşünüyoruz.",
+
+    galleryTitle:"Galeri",
+    galleryDesc:"Son projelerimizden bazı örnekler.",
+
+    contactTitle:"İletişim",
+    contactDesc:"Bizimle iletişime geçin.",
+    name:"Ad Soyad",
+    email:"E-posta",
+    message:"Mesajınız",
+    sendBtn:"Gönder",
+    footer:"© 2026 CreativeX | Tüm Hakları Saklıdır",
+    success:"Mesaj gönderildi!"
+  },
+
+  en:{
+    navHome:"Home",
+    navServices:"Services",
+    navGallery:"Gallery",
+    navContact:"Contact",
+
+    heroTitle:"Creative Digital Solutions",
+    heroDesc:"Modern web solutions that elevate your brand.",
+    heroBtn:"View Our Services",
+
+    servicesTitle:"Our Services",
+    servicesDesc:"Professional digital solutions for your business.",
+    service1Title:"Web Design",
+    service1Desc:"Modern and SEO-friendly websites.",
+    service2Title:"UI / UX",
+    service2Desc:"User-centered interface designs.",
+    service3Title:"Mobile Friendly",
+    service3Desc:"Perfect experience on all devices.",
+
+    galleryTitle:"Gallery",
+    galleryDesc:"Some of our latest projects.",
+
+    contactTitle:"Contact Us",
+    contactDesc:"Get in touch with us.",
+    name:"Full Name",
+    email:"Email Address",
+    message:"Your Message",
+    sendBtn:"Send Message",
+    footer:"© 2026 CreativeX | All Rights Reserved",
+    success:"Message sent successfully!"
+  },
+  de:{
+  navHome:"Startseite",
+  navServices:"Dienstleistungen",
+  navGallery:"Galerie",
+  navContact:"Kontakt",
+
+  heroTitle:"Kreative Digitale Lösungen",
+  heroDesc:"Moderne Weblösungen, die Ihre Marke hervorheben.",
+  heroBtn:"Unsere Leistungen",
+
+  servicesTitle:"Unsere Dienstleistungen",
+  servicesDesc:"Professionelle digitale Lösungen für Ihr Unternehmen.",
+  service1Title:"Webdesign",
+  service1Desc:"Moderne und SEO-freundliche Webseiten.",
+  service2Title:"UI / UX",
+  service2Desc:"Benutzerorientierte Oberflächendesigns.",
+  service3Title:"Mobilfreundlich",
+  service3Desc:"Perfekte Darstellung auf allen Geräten.",
+
+  galleryTitle:"Galerie",
+  galleryDesc:"Einige unserer neuesten Projekte.",
+
+  contactTitle:"Kontakt",
+  contactDesc:"Nehmen Sie Kontakt mit uns auf.",
+  name:"Vollständiger Name",
+  email:"E-Mail-Adresse",
+  message:"Ihre Nachricht",
+  sendBtn:"Senden",
+  footer:"© 2026 CreativeX | Alle Rechte vorbehalten",
+  success:"Nachricht wurde gesendet!"
+},
+
+es:{
+  navHome:"Inicio",
+  navServices:"Servicios",
+  navGallery:"Galería",
+  navContact:"Contacto",
+
+  heroTitle:"Soluciones Digitales Creativas",
+  heroDesc:"Soluciones web modernas que impulsan tu marca.",
+  heroBtn:"Ver Servicios",
+
+  servicesTitle:"Nuestros Servicios",
+  servicesDesc:"Soluciones digitales profesionales para tu negocio.",
+  service1Title:"Diseño Web",
+  service1Desc:"Sitios web modernos y optimizados para SEO.",
+  service2Title:"UI / UX",
+  service2Desc:"Diseños centrados en el usuario.",
+  service3Title:"Compatible con Móviles",
+  service3Desc:"Experiencia perfecta en todos los dispositivos.",
+
+  galleryTitle:"Galería",
+  galleryDesc:"Algunos de nuestros proyectos recientes.",
+
+  contactTitle:"Contacto",
+  contactDesc:"Ponte en contacto con nosotros.",
+  name:"Nombre Completo",
+  email:"Correo Electrónico",
+  message:"Tu Mensaje",
+  sendBtn:"Enviar",
+  footer:"© 2026 CreativeX | Todos los derechos reservados",
+  success:"¡Mensaje enviado!"
+}  
+};
+
+function setLang(lang){
+  for(let key in text[lang]){
+    if(document.getElementById(key))
+      document.getElementById(key).innerText = text[lang][key];
+  }
+  name.placeholder = text[lang].name;
+  email.placeholder = text[lang].email;
+  message.placeholder = text[lang].message;
+}
+
+setLang("tr");
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+
+  const isDark = document.body.classList.contains("dark");
+  document.getElementById("themeBtn").innerText = isDark ? "☀️" : "🌙";
+
+  localStorage.setItem("theme", isDark ? "dark" : "light");
+}
+
+/* Sayfa yüklenince tema hatırlansın */
+if(localStorage.getItem("theme") === "dark"){
+  document.body.classList.add("dark");
+  document.getElementById("themeBtn").innerText = "☀️";
+}
+</script>
+
+</body>
+</html>
